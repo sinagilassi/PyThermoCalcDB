@@ -13,6 +13,7 @@ from .core.rackett import (
 
 
 # SECTION: Public wrappers
+# REVIEW: critical temperature might be negative
 def calc_saturated_liquid_molar_volume_rackett(
     temperature: ScalarValue,
     critical_temperature: ScalarValue,
@@ -51,7 +52,8 @@ def calc_rackett_constant_from_acentric_factor(
 ) -> AnnotatedValue[float]:
     """Calculate annotated empirical Rackett constant estimate from acentric factor."""
     return to_annotated_value(
-        float(_calc_rackett_constant_from_acentric_factor(_scalar(acentric_factor, "acentric_factor"))),
+        float(_calc_rackett_constant_from_acentric_factor(
+            _scalar(acentric_factor, "acentric_factor"))),
         name=name,
         description=description,
         unit=None,
